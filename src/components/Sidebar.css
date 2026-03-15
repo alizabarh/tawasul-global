@@ -1,0 +1,218 @@
+.sidebar {
+  width: var(--sidebar-width);
+  height: 100vh;
+  position: fixed;
+  right: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1rem;
+  border-radius: 0;
+  border-left: 1px solid var(--border-color);
+  border-right: none;
+  z-index: 1000;
+  background: var(--bg-surface, var(--bg-dark));
+  transition: background 0.4s ease, border-color 0.3s ease;
+}
+
+.logo-container {
+  padding: 0 1rem 2.5rem;
+}
+
+.logo-container h1 {
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.nav-menu {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 0.8rem 1.1rem;
+  border-radius: var(--radius-lg);
+  color: var(--text-muted);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  font-size: 1rem;
+  font-weight: 500;
+  position: relative;
+}
+
+.nav-item:hover {
+  background: var(--bg-card-hover);
+  color: var(--text-main);
+  transform: translateX(-4px);
+}
+
+.nav-item.active {
+  background: var(--gradient-primary, linear-gradient(135deg, #0065b2, #0098e4));
+  background: linear-gradient(135deg, #0065b2, #0098e4);
+  color: #ffffff;
+  box-shadow: 0 4px 18px var(--primary-glow);
+}
+
+.nav-item .icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.nav-item .label {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.sidebar-footer {
+  border-top: 1px solid var(--border-color);
+  padding-top: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.user-brief {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-lg);
+  transition: background 0.2s;
+}
+
+.user-brief:hover {
+  background: var(--bg-card-hover);
+}
+
+.mini-avatar {
+  width: 36px;
+  height: 36px;
+  background: var(--gradient-primary, linear-gradient(135deg, #6366f1, #8b5cf6));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: white;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.user-text {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.user-text .name {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-text .handle {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.logout:hover {
+  color: #f05454;
+  background: rgba(240, 84, 84, 0.08) !important;
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 0.8rem 1.1rem;
+  border-radius: var(--radius-lg);
+  color: var(--text-muted);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 100%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.theme-toggle:hover {
+  background: var(--bg-card-hover);
+  color: var(--text-main);
+  transform: translateX(-4px);
+}
+
+.theme-toggle .label {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+[data-theme="dark"] .theme-toggle:hover {
+  color: #f59e0b;
+}
+
+[data-theme="light"] .theme-toggle:hover {
+  color: var(--primary);
+}
+
+/* Badge التنبيهات */
+.notif-badge {
+  margin-right: auto;
+  background: #f43f5e;
+  color: white;
+  font-size: 0.68rem;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: badge-pulse 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes badge-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
+
+/* استجابة للجوال */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 72px;
+    padding: 1.5rem 0.5rem;
+  }
+  .sidebar .label,
+  .logo-container h1,
+  .user-text,
+  .theme-toggle .label {
+    display: none;
+  }
+  .main-content {
+    margin-right: 72px;
+  }
+  .notif-badge {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 14px;
+    height: 14px;
+    min-width: unset;
+    font-size: 0;
+  }
+}

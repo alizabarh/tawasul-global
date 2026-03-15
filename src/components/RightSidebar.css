@@ -1,0 +1,95 @@
+.right-sidebar {
+  width: 350px;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 1.2rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.card-header h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.trend-item {
+  padding: 1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: background 0.3s ease;
+  cursor: pointer;
+}
+
+.trend-item:hover {
+  background: var(--bg-card-hover);
+}
+
+.trend-item .tag {
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.trend-item .count {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.suggestion-item {
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mini-avatar {
+  width: 36px;
+  height: 36px;
+  background: var(--border-color);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-details .name {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.user-details .handle {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.follow-btn {
+  background: white;
+  color: black;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 1rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}

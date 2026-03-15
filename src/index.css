@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&display=swap');
+
+/* =============================================
+   الثيم الفاتح (افتراضي) - Tawasul Light
+   ============================================= */
+:root {
+  /* الألوان الأساسية */
+  --primary: #0065b2;
+  --primary-hover: #0054a0;
+  --primary-glow: rgba(0, 101, 178, 0.18);
+  --accent: #f05454;
+
+  /* خلفيات */
+  --bg-dark: #f8f9fa;
+  --bg-surface: #f0f2f5;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f8f9fa;
+
+  /* حدود */
+  --border-color: #e9ecef;
+  --border-hover: rgba(0, 101, 178, 0.3);
+
+  /* نصوص */
+  --text-main: #1a1a1a;
+  --text-muted: #6c757d;
+  --text-subtle: #adb5bd;
+
+  /* تأثيرات */
+  --glass-blur: blur(12px);
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+  --shadow-glow: 0 0 20px var(--primary-glow);
+
+  /* تدرجات */
+  --gradient-primary: linear-gradient(135deg, #0065b2, #0098e4);
+  --gradient-accent: linear-gradient(135deg, #f05454, #f08c54);
+  --gradient-bg: linear-gradient(180deg, #f8f9fa 0%, #f0f2f5 100%);
+
+  /* أبعاد */
+  --sidebar-width: 280px;
+  --radius-xl: 20px;
+  --radius-lg: 14px;
+  --radius-md: 10px;
+}
+
+/* =============================================
+   الثيم الداكن - Tawasul Dark
+   ============================================= */
+[data-theme="dark"] {
+  --primary: #1a8fe3;
+  --primary-hover: #0065b2;
+  --primary-glow: rgba(26, 143, 227, 0.22);
+  --accent: #f05454;
+
+  --bg-dark: #0f1117;
+  --bg-surface: #161b26;
+  --bg-card: rgba(255, 255, 255, 0.05);
+  --bg-card-hover: rgba(255, 255, 255, 0.08);
+
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(26, 143, 227, 0.4);
+
+  --text-main: #e8eaf0;
+  --text-muted: #7a8494;
+  --text-subtle: #4a5568;
+
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.4);
+  --shadow-md: 0 8px 24px rgba(0,0,0,0.5);
+  --shadow-glow: 0 0 24px var(--primary-glow);
+
+  --gradient-primary: linear-gradient(135deg, #1a8fe3, #0065b2);
+  --gradient-bg: linear-gradient(180deg, #0f1117 0%, #161b26 100%);
+}
+
+/* =============================================
+   Reset & Base
+   ============================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-main);
+  direction: rtl;
+  overflow-x: hidden;
+  min-height: 100vh;
+  transition: background 0.4s ease, color 0.3s ease;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.3s ease;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+  transition: all 0.3s ease;
+}
+
+/* =============================================
+   Scrollbar
+   ============================================= */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--text-subtle); }
+
+/* =============================================
+   Utilities
+   ============================================= */
+.glass-panel {
+  background: var(--bg-card);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-panel:hover {
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-md);
+}
+
+.gradient-text {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.loading-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  background: var(--bg-dark);
+}

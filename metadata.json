@@ -1,0 +1,150 @@
+{
+  "auth": {
+    "oAuthProviders": [
+      "github",
+      "google"
+    ],
+    "requireEmailVerification": true,
+    "passwordMinLength": 6,
+    "requireNumber": false,
+    "requireLowercase": false,
+    "requireUppercase": false,
+    "requireSpecialChar": false,
+    "verifyEmailMethod": "code",
+    "resetPasswordMethod": "code"
+  },
+  "database": {
+    "tables": [
+      {
+        "tableName": "comments",
+        "recordCount": 1
+      },
+      {
+        "tableName": "follows",
+        "recordCount": 0
+      },
+      {
+        "tableName": "likes",
+        "recordCount": 5
+      },
+      {
+        "tableName": "messages",
+        "recordCount": 2
+      },
+      {
+        "tableName": "posts",
+        "recordCount": 9
+      },
+      {
+        "tableName": "profiles",
+        "recordCount": 0
+      },
+      {
+        "tableName": "reposts",
+        "recordCount": 1
+      },
+      {
+        "tableName": "users",
+        "recordCount": 1
+      }
+    ],
+    "totalSizeInGB": 0.009251399897038937,
+    "hint": "To retrieve detailed schema information for a specific table, call the get-table-schema tool with the table name."
+  },
+  "storage": {
+    "buckets": [
+      {
+        "name": "avatars",
+        "public": true,
+        "createdAt": "2026-03-13T19:08:21.452Z",
+        "objectCount": 1
+      },
+      {
+        "name": "covers",
+        "public": true,
+        "createdAt": "2026-03-13T19:08:23.842Z",
+        "objectCount": 1
+      },
+      {
+        "name": "post_images",
+        "public": true,
+        "createdAt": "2026-03-13T19:08:26.244Z",
+        "objectCount": 2
+      },
+      {
+        "name": "uploads",
+        "public": true,
+        "createdAt": "2026-03-14T19:21:00.380Z",
+        "objectCount": 10
+      }
+    ],
+    "totalSizeInGB": 0.007047872059047222
+  },
+  "functions": [],
+  "aiIntegration": {
+    "models": [
+      {
+        "inputModality": [
+          "text",
+          "image"
+        ],
+        "outputModality": [
+          "text"
+        ],
+        "modelId": "deepseek/deepseek-v3.2"
+      },
+      {
+        "inputModality": [
+          "text",
+          "image"
+        ],
+        "outputModality": [
+          "text"
+        ],
+        "modelId": "minimax/minimax-m2.1"
+      },
+      {
+        "inputModality": [
+          "text",
+          "image"
+        ],
+        "outputModality": [
+          "text"
+        ],
+        "modelId": "x-ai/grok-4.1-fast"
+      },
+      {
+        "inputModality": [
+          "text",
+          "image"
+        ],
+        "outputModality": [
+          "text"
+        ],
+        "modelId": "anthropic/claude-sonnet-4.5"
+      },
+      {
+        "inputModality": [
+          "text",
+          "image"
+        ],
+        "outputModality": [
+          "text"
+        ],
+        "modelId": "openai/gpt-4o-mini"
+      },
+      {
+        "inputModality": [
+          "text",
+          "image"
+        ],
+        "outputModality": [
+          "text",
+          "image"
+        ],
+        "modelId": "google/gemini-3-pro-image-preview"
+      }
+    ]
+  },
+  "version": "1.0.0"
+}
