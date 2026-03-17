@@ -172,13 +172,14 @@ function App() {
             element={session ? <Settings user={currentUser} theme={theme} setTheme={setTheme} /> : <Navigate to="/auth" />}
           />
           <Route
+            path="/security"
+            element={session ? <Security user={currentUser} /> : <Navigate to="/auth" />}
+          />
+          <Route
             path="/followers"
             element={session ? <Followers user={currentUser} /> : <Navigate to="/auth" />}
           />
-          <Route
-            path="/security"
-            element={session ? <Security /> : <Navigate to="/auth" />}
-          />
+
           <Route 
             path="/messages" 
             element={session ? <Messages user={currentUser} /> : <Navigate to="/auth" />} 
