@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Routes, Route, useNavigate, Navigate } from 'react-router-dom';
+import { Routes, Route, useNavigate, Navigate, Link } from 'react-router-dom';
 import { insforge } from './lib/insforge';
 import Sidebar from './components/Sidebar';
 import Feed from './components/Feed';
@@ -10,6 +10,10 @@ import Admin from './pages/Admin';
 import Auth from './pages/Auth';
 import Explore from './pages/Explore';
 import Notifications from './pages/Notifications';
+import Settings from './pages/Settings';
+import Followers from './pages/Followers';
+import Security from './pages/Security';
+import { Settings as SettingsIcon } from 'lucide-react';
 import './App.css';
 
 const ADMIN_EMAIL = 'alialializabarh@gmail.com';
@@ -27,9 +31,6 @@ function App() {
     localStorage.setItem('theme', theme);
   }, [theme]);
 
-  const toggleTheme = () => setTheme(prev => prev === 'dark' ? 'light' : 'dark');
-
-  // جلب عدد التنبيهات غير المقروءة
   const fetchNotifCount = async (userId) => {
     if (!userId) return;
     try {
@@ -62,7 +63,6 @@ function App() {
 
     initSession();
 
-    // Background refresh every 10 minutes to prevent JWT expiration
     const refreshInterval = setInterval(async () => {
         const { data: { session: currentSession } } = await insforge.auth.getCurrentSession();
         if (currentSession) {
@@ -87,8 +87,6 @@ function App() {
         phone: metadata.phone || ''
       };
 
-      // Use upsert to create or update. 
-      // On conflict with 'id', it will update the record.
       const { data, error } = await insforge.database
         .from('users')
         .upsert(userData, { onConflict: 'id' })
@@ -97,7 +95,6 @@ function App() {
       
       if (error) {
           console.error('Sync Upsert error:', error);
-          // If upsert fails (maybe username conflict?), try to at least fetch the existing record
           const { data: existing } = await insforge.database
             .from('users')
             .select('*')
@@ -109,7 +106,6 @@ function App() {
       return data;
     } catch (err) {
       console.error('User sync exception:', err);
-      // Construct a minimal user object to keep the app working offline-ish
       return {
         id: authUser.id,
         email: authUser.email,
@@ -139,7 +135,19 @@ function App() {
 
   return (
     <div className="app-container">
-      {session && <Sidebar user={currentUser} isAdmin={isAdmin} theme={theme} toggleTheme={toggleTheme} notifCount={notifCount} />}
+      {session && (
+        <header className="mobile-header glass-panel">
+          <div className="header-content">
+            <h1 className="gradient-text">Tawasul</h1>
+            <Link to="/settings" className="settings-btn">
+              <SettingsIcon size={24} />
+            </Link>
+          </div>
+        </header>
+      )}
+
+      {session && <Sidebar user={currentUser} isAdmin={isAdmin} theme={theme} notifCount={notifCount} />}
+
       <main className="main-content">
         <Routes>
           <Route 
@@ -157,7 +165,19 @@ function App() {
           />
           <Route 
             path="/profile/:username" 
-            element={session ? <Profile user={currentUser} onUpdate={refreshUser} /> : <Navigate to="/auth" />} 
+            element={session ? <Profile user={currentUser} onUpdate={refreshUser} /> : <Navigate to="/auth" />}
+          />
+          <Route
+            path="/settings"
+            element={session ? <Settings user={currentUser} theme={theme} setTheme={setTheme} /> : <Navigate to="/auth" />}
+          />
+          <Route
+            path="/followers"
+            element={session ? <Followers user={currentUser} /> : <Navigate to="/auth" />}
+          />
+          <Route
+            path="/security"
+            element={session ? <Security /> : <Navigate to="/auth" />}
           />
           <Route 
             path="/messages" 

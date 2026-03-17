@@ -2,22 +2,29 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { insforge } from '../lib/insforge';
 import Post from '../components/Post';
-import { Camera, MapPin, Calendar, Edit3, Check, X, User as UserIcon, AtSign, Info } from 'lucide-react';
+import { Camera, MapPin, Calendar, Edit3, Check, X, User as UserIcon, AtSign, Info, Image as ImageIcon, Heart, LogOut, Palette } from 'lucide-react';
 import '../styles/Profile.css';
 
-const Profile = ({ user, onUpdate }) => {
+const Profile = ({ user, onUpdate, theme, setTheme }) => {
     const { username: urlUsername } = useParams();
     const navigate = useNavigate();
     const [profile, setProfile] = useState(null);
     const [posts, setPosts] = useState([]);
+    const [likedPosts, setLikedPosts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
-    
+    const [activeTab, setActiveTab] = useState('posts');
+
+
     // Edit state
     const [isEditing, setIsEditing] = useState(false);
     const [editData, setEditData] = useState({ display_name: '', username: '', bio: '' });
     const [editLoading, setEditLoading] = useState(false);
     const [editError, setEditError] = useState('');
+
+
+
+
 
     useEffect(() => {
         const fetchProfile = async () => {
@@ -46,6 +53,7 @@ const Profile = ({ user, onUpdate }) => {
                     throw userError;
                 }
 
+                // Fetch Posts
                 const { data: userPosts, error: postsError } = await insforge.database
                     .from('posts')
                     .select('*, author:users!user_id(display_name, profile_pic, username)')
@@ -54,6 +62,15 @@ const Profile = ({ user, onUpdate }) => {
                 
                 if (postsError) console.error('Error fetching posts:', postsError);
 
+                // Fetch Liked Posts
+                const { data: likesData, error: likesError } = await insforge.database
+                    .from('likes')
+                    .select('post_id, posts(*, author:users!user_id(display_name, profile_pic, username))')
+                    .eq('user_id', userData.id)
+                    .order('created_at', { ascending: false });
+
+                if (likesError) console.error('Error fetching liked posts:', likesError);
+
                 setProfile(userData);
                 setEditData({
                     display_name: userData.display_name || '',
@@ -61,6 +78,7 @@ const Profile = ({ user, onUpdate }) => {
                     bio: userData.bio || ''
                 });
                 setPosts(userPosts || []);
+                setLikedPosts(likesData?.map(l => l.posts).filter(p => p) || []);
                 setLoading(false);
             } catch (err) {
                 console.error('Profile fetch error:', err);
@@ -72,6 +90,7 @@ const Profile = ({ user, onUpdate }) => {
                         bio: user.bio || ''
                     });
                     setPosts([]);
+                    setLikedPosts([]);
                 } else {
                     setError('المستخدم غير موجود أو حدث خطأ في النظام.');
                 }
@@ -120,7 +139,6 @@ const Profile = ({ user, onUpdate }) => {
         setEditError('');
 
         const performUpdate = async () => {
-            // Using upsert instead of update to handle "no rows" issues gracefully
             return await insforge.database
                 .from('users')
                 .upsert({
@@ -137,7 +155,6 @@ const Profile = ({ user, onUpdate }) => {
             let { data: updatedUser, error: updateError } = await performUpdate();
             
             if (updateError && updateError.message.includes('JWT expired')) {
-                console.log('JWT expired, attempting refresh...');
                 await insforge.auth.getCurrentSession();
                 const retry = await performUpdate();
                 updatedUser = retry.data;
@@ -163,6 +180,14 @@ const Profile = ({ user, onUpdate }) => {
         }
     };
 
+    const handleLogout = async () => {
+        if (window.confirm('هل أنت متأكد من تسجيل الخروج؟')) {
+            await insforge.auth.signOut();
+            navigate('/auth');
+            window.location.reload();
+        }
+    };
+
     if (loading) return <div className="loading-screen">جاري التحميل...</div>;
     
     if (error && !profile) {
@@ -177,6 +202,38 @@ const Profile = ({ user, onUpdate }) => {
     if (!profile) return <div className="loading-screen">لم يتم العثور على الملف الشخصي.</div>;
 
     const isOwnProfile = user?.id === profile.id;
+
+    // Filter posts for Media tab
+    const mediaPosts = posts.filter(post => post.image_url);
+
+    const renderTabContent = () => {
+        let contentPosts = [];
+        let emptyMessage = '';
+
+        if (activeTab === 'posts') {
+            contentPosts = posts;
+            emptyMessage = isOwnProfile ? 'لم تنشر أي شيء بعد. ابدأ بمشاركة أفكارك!' : 'لا توجد منشورات حتى الآن.';
+        } else if (activeTab === 'media') {
+            contentPosts = mediaPosts;
+            emptyMessage = isOwnProfile ? 'لم تقم برفع أي وسائط بعد.' : 'لا توجد وسائط حتى الآن.';
+        } else if (activeTab === 'likes') {
+            contentPosts = likedPosts;
+            emptyMessage = isOwnProfile ? 'لم تعجب بأي منشورات بعد.' : 'لا توجد إعجابات لعرضها.';
+        }
+
+        if (contentPosts.length === 0) {
+            return <div className="no-posts">{emptyMessage}</div>;
+        }
+
+        return contentPosts.map(post => (
+            <Post
+                key={post.id}
+                post={post}
+                currentUser={user}
+                onLikeUpdate={() => {}}
+            />
+        ));
+    };
 
     return (
         <div className="profile-page">
@@ -206,12 +263,21 @@ const Profile = ({ user, onUpdate }) => {
                         
                         <div className="profile-actions-bar">
                             {isOwnProfile && !isEditing && (
-                                <button className="edit-profile-btn glass-panel" onClick={() => setIsEditing(true)}>
-                                    <Edit3 size={18} />
-                                    تعديل الملف الشخصي
-                                </button>
+                                <div className="profile-buttons-gap">
+                                    <button className="edit-profile-btn glass-panel" onClick={() => setIsEditing(true)}>
+                                        <Edit3 size={18} />
+                                        تعديل
+                                    </button>
+                                    <button className="logout-btn glass-panel" onClick={handleLogout}>
+                                        <LogOut size={18} />
+                                    </button>
+                                </div>
                             )}
+
                         </div>
+
+
+
 
                         {isEditing ? (
                             <div className="edit-form glass-panel">
@@ -268,25 +334,27 @@ const Profile = ({ user, onUpdate }) => {
 
             <div className="profile-content">
                 <div className="tabs">
-                    <button className="active">المنشورات</button>
-                    <button>الوسائط</button>
-                    <button>الإعجابات</button>
+                    <button
+                        className={activeTab === 'posts' ? 'active' : ''}
+                        onClick={() => setActiveTab('posts')}
+                    >
+                        المنشورات
+                    </button>
+                    <button
+                        className={activeTab === 'media' ? 'active' : ''}
+                        onClick={() => setActiveTab('media')}
+                    >
+                        <ImageIcon size={16} style={{marginLeft: '4px'}} /> الوسائط
+                    </button>
+                    <button
+                        className={activeTab === 'likes' ? 'active' : ''}
+                        onClick={() => setActiveTab('likes')}
+                    >
+                        <Heart size={16} style={{marginLeft: '4px'}} /> الإعجابات
+                    </button>
                 </div>
                 <div className="posts-list">
-                    {posts.length > 0 ? (
-                        posts.map(post => (
-                            <Post 
-                                key={post.id} 
-                                post={post} 
-                                currentUser={user}
-                                onLikeUpdate={() => {}} 
-                            />
-                        ))
-                    ) : (
-                        <div className="no-posts">
-                            {isOwnProfile ? 'لم تنشر أي شيء بعد. ابدأ بمشاركة أفكارك!' : 'لا توجد منشورات حتى الآن.'}
-                        </div>
-                    )}
+                    {renderTabContent()}
                 </div>
             </div>
         </div>

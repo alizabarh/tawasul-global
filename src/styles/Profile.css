@@ -11,9 +11,9 @@
 }
 
 .cover-photo {
-    height: 200px;
+    height: 180px;
     position: relative;
-    background: linear-gradient(45deg, var(--primary), #4f46e5);
+    background: var(--gradient-primary);
 }
 
 .cover-photo img {
@@ -32,14 +32,14 @@
 }
 
 .profile-info-section {
-    padding: 0 2rem 2rem;
-    margin-top: -60px;
+    padding: 0 1.5rem 1.5rem;
+    margin-top: -50px;
 }
 
 .avatar-container {
     position: relative;
-    width: 120px;
-    height: 120px;
+    width: 100px;
+    height: 100px;
 }
 
 .profile-avatar {
@@ -49,7 +49,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 3rem;
+    font-size: 2.5rem;
     font-weight: 800;
     overflow: hidden;
     background: var(--bg-dark);
@@ -77,7 +77,7 @@
 }
 
 .profile-details h2 {
-    font-size: 1.8rem;
+    font-size: 1.6rem;
     font-weight: 800;
 }
 
@@ -92,9 +92,10 @@
 
 .stats-meta {
     display: flex;
-    gap: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
     color: var(--text-muted);
-    font-size: 0.9rem;
+    font-size: 0.85rem;
 }
 
 .stats-meta span {
@@ -110,7 +111,8 @@
 }
 
 .tabs button {
-    padding: 1rem 2rem;
+    flex: 1;
+    padding: 1rem;
     color: var(--text-muted);
     font-weight: 600;
 }
@@ -119,30 +121,48 @@
     color: var(--primary);
     border-bottom: 2px solid var(--primary);
 }
+
 .profile-actions-bar {
     display: flex;
     justify-content: flex-end;
     margin-top: 1rem;
 }
 
-.edit-profile-btn {
+.profile-buttons-gap {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.edit-profile-btn, .logout-btn, .theme-trigger-btn {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 0.6rem 1.2rem;
+    gap: 6px;
+    padding: 0.5rem 1rem;
     border-radius: 20px;
     font-weight: 600;
+    font-size: 0.85rem;
     transition: all 0.3s ease;
 }
 
-.edit-profile-btn:hover {
+
+
+
+.edit-profile-btn {
     background: var(--primary);
-    transform: translateY(-2px);
+    color: white;
+}
+
+.logout-btn {
+    background: rgba(255, 77, 77, 0.1);
+    color: #ff4d4d;
+    padding: 0.5rem;
 }
 
 .edit-form {
-    margin-top: 1.5rem;
-    padding: 1.5rem;
+
+    margin-top: 1rem;
+    padding: 1rem;
     display: flex;
     flex-direction: column;
     gap: 1rem;
@@ -151,8 +171,8 @@
 .edit-input-group {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 0.8rem;
+    gap: 10px;
+    padding: 0.7rem;
     background: rgba(255, 255, 255, 0.05);
     border-radius: 12px;
     border: 1px solid var(--border-color);
@@ -164,46 +184,26 @@
     border: none;
     color: var(--text-main);
     width: 100%;
-    font-size: 1rem;
-}
-
-.edit-input-group textarea {
-    min-height: 80px;
-    resize: vertical;
-}
-
-.edit-error {
-    color: #ff4d4d;
-    font-size: 0.9rem;
-    text-align: center;
+    font-size: 0.95rem;
 }
 
 .edit-actions {
     display: flex;
-    gap: 1rem;
+    gap: 10px;
 }
 
 .save-btn, .cancel-btn {
     flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 0.8rem;
-    border-radius: 12px;
+    padding: 0.7rem;
+    border-radius: 10px;
     font-weight: 700;
 }
 
-.save-btn {
-    background: var(--primary);
-}
-
-.cancel-btn {
-    background: rgba(255, 255, 255, 0.1);
-}
+.save-btn { background: var(--primary); color: white; }
+.cancel-btn { background: rgba(255, 255, 255, 0.1); }
 
 .no-posts, .profile-error {
     text-align: center;
-    padding: 3rem;
+    padding: 2rem;
     color: var(--text-muted);
 }

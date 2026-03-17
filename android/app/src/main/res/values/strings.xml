@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Tawasul Global</string>
+    <string name="title_activity_main">Tawasul Global</string>
+    <string name="package_name">com.tawasul.global</string>
+    <string name="custom_url_scheme">com.tawasul.global</string>
+</resources>

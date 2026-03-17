@@ -1,76 +1,170 @@
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&display=swap');
 
 /* =============================================
-   الثيم الفاتح (افتراضي) - Tawasul Light
+   1. الثيم الفاتح - Tawasul Light
    ============================================= */
-:root {
-  /* الألوان الأساسية */
+:root, [data-theme="light"] {
   --primary: #0065b2;
   --primary-hover: #0054a0;
   --primary-glow: rgba(0, 101, 178, 0.18);
   --accent: #f05454;
-
-  /* خلفيات */
   --bg-dark: #f8f9fa;
   --bg-surface: #f0f2f5;
   --bg-card: #ffffff;
   --bg-card-hover: #f8f9fa;
-
-  /* حدود */
   --border-color: #e9ecef;
   --border-hover: rgba(0, 101, 178, 0.3);
-
-  /* نصوص */
   --text-main: #1a1a1a;
   --text-muted: #6c757d;
   --text-subtle: #adb5bd;
-
-  /* تأثيرات */
   --glass-blur: blur(12px);
   --shadow-sm: 0 1px 4px rgba(0,0,0,0.06);
   --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
-  --shadow-glow: 0 0 20px var(--primary-glow);
-
-  /* تدرجات */
   --gradient-primary: linear-gradient(135deg, #0065b2, #0098e4);
-  --gradient-accent: linear-gradient(135deg, #f05454, #f08c54);
   --gradient-bg: linear-gradient(180deg, #f8f9fa 0%, #f0f2f5 100%);
-
-  /* أبعاد */
-  --sidebar-width: 280px;
   --radius-xl: 20px;
   --radius-lg: 14px;
   --radius-md: 10px;
 }
 
 /* =============================================
-   الثيم الداكن - Tawasul Dark
+   2. الثيم الداكن - Tawasul Dark
    ============================================= */
 [data-theme="dark"] {
   --primary: #1a8fe3;
   --primary-hover: #0065b2;
   --primary-glow: rgba(26, 143, 227, 0.22);
   --accent: #f05454;
-
   --bg-dark: #0f1117;
   --bg-surface: #161b26;
   --bg-card: rgba(255, 255, 255, 0.05);
   --bg-card-hover: rgba(255, 255, 255, 0.08);
-
   --border-color: rgba(255, 255, 255, 0.08);
   --border-hover: rgba(26, 143, 227, 0.4);
-
   --text-main: #e8eaf0;
   --text-muted: #7a8494;
   --text-subtle: #4a5568;
-
   --shadow-sm: 0 2px 8px rgba(0,0,0,0.4);
   --shadow-md: 0 8px 24px rgba(0,0,0,0.5);
-  --shadow-glow: 0 0 24px var(--primary-glow);
-
   --gradient-primary: linear-gradient(135deg, #1a8fe3, #0065b2);
   --gradient-bg: linear-gradient(180deg, #0f1117 0%, #161b26 100%);
 }
+
+/* =============================================
+   3. الثيم الذهبي الملكي - Royal Gold
+   ============================================= */
+[data-theme="royal"] {
+  --primary: #d4af37;
+  --primary-hover: #b8860b;
+  --primary-glow: rgba(212, 175, 55, 0.2);
+  --accent: #8b0000;
+  --bg-dark: #1a1a1a;
+  --bg-surface: #262626;
+  --bg-card: rgba(212, 175, 55, 0.05);
+  --bg-card-hover: rgba(212, 175, 55, 0.1);
+  --border-color: rgba(212, 175, 55, 0.2);
+  --border-hover: rgba(212, 175, 55, 0.5);
+  --text-main: #f5f5f5;
+  --text-muted: #a6a6a6;
+  --text-subtle: #595959;
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.6);
+  --shadow-md: 0 8px 24px rgba(0,0,0,0.7);
+  --gradient-primary: linear-gradient(135deg, #d4af37, #f9d976);
+  --gradient-bg: linear-gradient(180deg, #1a1a1a 0%, #262626 100%);
+}
+
+/* =============================================
+   4. الثيم البنفسجي الحديث - Modern Purple
+   ============================================= */
+[data-theme="purple"] {
+  --primary: #8b5cf6;
+  --primary-hover: #7c3aed;
+  --primary-glow: rgba(139, 92, 246, 0.25);
+  --accent: #ec4899;
+  --bg-dark: #09090b;
+  --bg-surface: #18181b;
+  --bg-card: rgba(139, 92, 246, 0.05);
+  --bg-card-hover: rgba(139, 92, 246, 0.1);
+  --border-color: rgba(139, 92, 246, 0.2);
+  --border-hover: rgba(139, 92, 246, 0.5);
+  --text-main: #f4f4f5;
+  --text-muted: #a1a1aa;
+  --text-subtle: #52525b;
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.5);
+  --shadow-md: 0 8px 24px rgba(0,0,0,0.6);
+  --gradient-primary: linear-gradient(135deg, #8b5cf6, #d946ef);
+  --gradient-bg: linear-gradient(180deg, #09090b 0%, #18181b 100%);
+}
+
+/* =============================================
+   5. الثيم الأزرق الليلي - Midnight Blue
+   ============================================= */
+[data-theme="midnight"] {
+  --primary: #38bdf8;
+  --primary-hover: #0ea5e9;
+  --primary-glow: rgba(56, 189, 248, 0.2);
+  --accent: #f472b6;
+  --bg-dark: #020617;
+  --bg-surface: #0f172a;
+  --bg-card: rgba(30, 41, 59, 0.5);
+  --bg-card-hover: rgba(30, 41, 59, 0.8);
+  --border-color: rgba(56, 189, 248, 0.15);
+  --border-hover: rgba(56, 189, 248, 0.4);
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-subtle: #475569;
+  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --gradient-primary: linear-gradient(135deg, #0ea5e9, #2563eb);
+  --gradient-bg: radial-gradient(circle at top right, #1e293b, #020617);
+}
+
+/* =============================================
+   6. الثيم الأسود الذهبي - Obsidian Gold
+   ============================================= */
+[data-theme="obsidian"] {
+  --primary: #fbbf24;
+  --primary-hover: #f59e0b;
+  --primary-glow: rgba(251, 191, 36, 0.15);
+  --accent: #f87171;
+  --bg-dark: #09090b;
+  --bg-surface: #171717;
+  --bg-card: rgba(38, 38, 38, 0.6);
+  --bg-card-hover: rgba(38, 38, 38, 0.9);
+  --border-color: rgba(251, 191, 36, 0.1);
+  --border-hover: rgba(251, 191, 36, 0.3);
+  --text-main: #fafafa;
+  --text-muted: #a3a3a3;
+  --text-subtle: #525252;
+  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+  --gradient-primary: linear-gradient(135deg, #fbbf24, #d97706);
+  --gradient-bg: linear-gradient(to bottom, #171717, #09090b);
+}
+
+/* =============================================
+   7. الثيم الأخضر الغاباتي - Emerald Forest
+   ============================================= */
+[data-theme="emerald"] {
+  --primary: #10b981;
+  --primary-hover: #059669;
+  --primary-glow: rgba(16, 185, 129, 0.2);
+  --accent: #fbbf24;
+  --bg-dark: #022c22;
+  --bg-surface: #064e3b;
+  --bg-card: rgba(6, 78, 59, 0.5);
+  --bg-card-hover: rgba(6, 78, 59, 0.8);
+  --border-color: rgba(16, 185, 129, 0.15);
+  --border-hover: rgba(16, 185, 129, 0.4);
+  --text-main: #ecfdf5;
+  --text-muted: #6ee7b7;
+  --text-subtle: #065f46;
+  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+  --gradient-primary: linear-gradient(135deg, #10b981, #047857);
+  --gradient-bg: radial-gradient(circle at bottom left, #064e3b, #022c22);
+}
+
 
 /* =============================================
    Reset & Base
