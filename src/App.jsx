@@ -46,13 +46,14 @@ function App() {
   useEffect(() => {
     const initSession = async () => {
         try {
-            const { data: { session: currentSession } } = await insforge.auth.getCurrentSession();
-            if (currentSession) {
-                setSession(currentSession);
-                setIsAdmin(currentSession.user.email === ADMIN_EMAIL);
-                const user = await syncUserRecord(currentSession.user);
+            // SDK returns user directly, not wrapped in { data }
+            const currentUser = await insforge.auth.getCurrentUser();
+            if (currentUser) {
+                setSession(currentUser);
+                setIsAdmin(currentUser.email === ADMIN_EMAIL);
+                const user = await syncUserRecord(currentUser);
                 setDbUser(user);
-                fetchNotifCount(currentSession.user.id);
+                fetchNotifCount(currentUser.id);
             }
         } catch (err) {
             console.error('Session init error:', err);
@@ -64,17 +65,21 @@ function App() {
     initSession();
 
     const refreshInterval = setInterval(async () => {
-        const { data: { session: currentSession } } = await insforge.auth.getCurrentSession();
-        if (currentSession) {
-            setSession(currentSession);
-        } else if (session) {
-            setSession(null);
-            setDbUser(null);
+        try {
+            const currentUser = await insforge.auth.getCurrentUser();
+            if (currentUser) {
+                setSession(currentUser);
+            } else if (session) {
+                setSession(null);
+                setDbUser(null);
+            }
+        } catch (err) {
+            console.error('Refresh error:', err);
         }
     }, 10 * 60 * 1000);
 
     return () => clearInterval(refreshInterval);
-  }, [session?.user?.id]);
+  }, [session?.id]);
 
   const syncUserRecord = async (authUser) => {
     try {
@@ -116,8 +121,8 @@ function App() {
   };
 
   const refreshUser = async () => {
-      if (session?.user) {
-          const user = await syncUserRecord(session.user);
+      if (session) {
+          const user = await syncUserRecord(session);
           setDbUser(user);
       }
   };
@@ -125,10 +130,10 @@ function App() {
   if (loading) return <div className="loading-screen">جاري التحميل...</div>;
 
   const currentUser = session ? {
-    id: session.user.id,
-    email: session.user.email,
-    display_name: dbUser?.display_name || session.user.user_metadata?.display_name || 'مستخدم',
-    username: dbUser?.username || session.user.user_metadata?.username || `user_${session.user.id.substring(0, 5)}`,
+    id: session.id,
+    email: session.email,
+    display_name: dbUser?.display_name || session.user_metadata?.display_name || 'مستخدم',
+    username: dbUser?.username || session.user_metadata?.username || `user_${session.id.substring(0, 5)}`,
     profile_pic: dbUser?.profile_pic,
     bio: dbUser?.bio
   } : null;

@@ -155,7 +155,7 @@ const Profile = ({ user, onUpdate, theme, setTheme }) => {
             let { data: updatedUser, error: updateError } = await performUpdate();
             
             if (updateError && updateError.message.includes('JWT expired')) {
-                await insforge.auth.getCurrentSession();
+                await insforge.auth.getCurrentUser();
                 const retry = await performUpdate();
                 updatedUser = retry.data;
                 updateError = retry.error;

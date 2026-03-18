@@ -27,7 +27,7 @@ const Feed = ({ user }) => {
       
       if (error && error.message.includes('JWT expired')) {
           console.log('JWT expired during fetch, refreshing...');
-          await insforge.auth.getCurrentSession();
+          await insforge.auth.getCurrentUser();
           const retry = await performFetch();
           data = retry.data;
           error = retry.error;
@@ -79,7 +79,7 @@ const Feed = ({ user }) => {
       // If token expired, try to refresh session once and retry
       if (error && error.message.includes('JWT expired')) {
           console.log('JWT expired, attempting refresh...');
-          await insforge.auth.getCurrentSession(); // This should internally refresh the client
+          await insforge.auth.getCurrentUser(); // Refresh user session
           const retry = await performInsert();
           data = retry.data;
           error = retry.error;
